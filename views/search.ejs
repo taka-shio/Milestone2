@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Blog</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+
+<body>
+    <section class="posts" aria-label="ブログ記事一覧">
+        <% if (blogs.length===0) { %>
+            <p>まだ投稿がありません。</p>
+            <% } %>
+                <% blogs.forEach(function(blog) { %>
+                    <article class="post-card">
+                        <h2>
+                            <%= blog.title %>
+                        </h2>
+                        <p class="post-date">投稿日: <%= blog.date.toISOString().slice(0, 10) %>
+                        </p>
+                        <p class="post-content">
+                            <%= blog.content %>
+                        </p>
+                    </article>
+                    <% }); %>
+    </section>
+</body>
+
+</html>
